@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace syncRegulatorySource {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,38 +53,32 @@ export namespace syncRegulatorySource {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    isicAlignment: {
-      displayName: 'IsicAlignment';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    sourceId: {
-      displayName: 'SourceId';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceName: {
-      displayName: 'SourceName';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,9 +98,15 @@ export namespace syncRegulatorySource {
   };
 
   /**
-   * Triggers a synchronization of an external regulatory source into the AHLA compliance fact federation, updating lastSyncedAt.
+   * Confirm ASSOC-5510-USA-AHLA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +115,15 @@ export namespace syncRegulatorySource {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isicAlignment: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceId: ActionParam.PrimitiveType<'string'>;
-
-    readonly sourceName: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace syncRegulatorySource {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Triggers a synchronization of an external regulatory source into the AHLA compliance fact federation, updating lastSyncedAt.
+     * Confirm ASSOC-5510-USA-AHLA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: syncRegulatorySource.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<syncRegulatorySource.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Triggers a synchronization of an external regulatory source into the AHLA compliance fact federation, updating lastSyncedAt.
+ * Confirm ASSOC-5510-USA-AHLA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} isicAlignment
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} sourceId
- * @param {ActionParam.PrimitiveType<"string">} sourceName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface syncRegulatorySource extends ActionDefinition<syncRegulatorySource.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'syncRegulatorySource';
-    description: 'Triggers a synchronization of an external regulatory source into the AHLA compliance fact federation, updating lastSyncedAt.';
-    displayName: 'Sync Regulatory Source';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ASSOC-5510-USA-AHLA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      RegulatorySource: {
+      Assoc5510UsaAhlaSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: syncRegulatorySource.ParamsDefinition;
-    rid: 'ri.action.sync-regulatory-source';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'sync-regulatory-source';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: syncRegulatorySource.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'syncRegulatorySource';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'sync-regulatory-source';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const syncRegulatorySource: syncRegulatorySource = {
-  apiName: 'syncRegulatorySource',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'sync-regulatory-source',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
