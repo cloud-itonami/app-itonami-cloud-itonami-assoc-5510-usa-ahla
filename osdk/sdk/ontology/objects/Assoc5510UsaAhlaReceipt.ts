@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
-import type { ComplianceFact } from './ComplianceFact.js';
+import type { Assoc5510UsaAhlaSchemeEntry } from './Assoc5510UsaAhlaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AssociationMember {
+export namespace Assoc5510UsaAhlaReceipt {
   export type PropertyKeys =
-    | 'annualDuesUsd'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factId'
     | 'governanceStatus'
-    | 'isActive'
-    | 'joinedDate'
-    | 'memberId'
-    | 'memberName'
-    | 'membershipTier'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly applicableRules: IndustryRule.ObjectSet;
-    readonly assessmentFacts: $SingleLinkAccessor<ComplianceFact>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc5510UsaAhlaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnualDuesUsd'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annualDuesUsd: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +64,45 @@ export namespace AssociationMember {
     /**
      *   property status: active
      *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JoinedDate'
+     *   display name: 'ReceiptId'
      */
-    readonly joinedDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly memberId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MemberName'
+     *   display name: 'RootCid'
      */
-    readonly memberName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'SchemeEntryId'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace AssociationMember {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AssociationMember, AssociationMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc5510UsaAhlaReceipt, Assoc5510UsaAhlaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssociationMember.Props = keyof AssociationMember.Props,
-  > = $Osdk.Instance<AssociationMember, OPTIONS, K>;
+    K extends keyof Assoc5510UsaAhlaReceipt.Props = keyof Assoc5510UsaAhlaReceipt.Props,
+  > = $Osdk.Instance<Assoc5510UsaAhlaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AssociationMember.Props = keyof AssociationMember.Props,
+    K extends keyof Assoc5510UsaAhlaReceipt.Props = keyof Assoc5510UsaAhlaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AssociationMember extends $ObjectTypeDefinition {
+export interface Assoc5510UsaAhlaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AssociationMember';
-  primaryKeyApiName: 'memberId';
+  apiName: 'Assoc5510UsaAhlaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AssociationMember.ObjectSet;
-    props: AssociationMember.Props;
-    linksType: AssociationMember.Links;
-    strictProps: AssociationMember.StrictProps;
-    requiredProps: 'memberId';
-    apiName: 'AssociationMember';
-    description: 'An entity (hotel, lodging operator, or trade partner) that holds membership in the AHLA.';
-    displayName: 'Association Member';
+    objectSet: Assoc5510UsaAhlaReceipt.ObjectSet;
+    props: Assoc5510UsaAhlaReceipt.Props;
+    linksType: Assoc5510UsaAhlaReceipt.Links;
+    strictProps: Assoc5510UsaAhlaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc5510UsaAhlaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-5510-USA-AHLA.';
+    displayName: 'ASSOC-5510-USA-AHLA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface AssociationMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableRules: $ObjectMetadata.Link<IndustryRule, true>;
-      assessmentFacts: $ObjectMetadata.Link<ComplianceFact, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc5510UsaAhlaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'memberId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnnualDuesUsd'
+       *   display name: 'CanonicalTargetId'
        */
-      annualDuesUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +199,45 @@ export interface AssociationMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JoinedDate'
+       *   display name: 'ReceiptId'
        */
-      joinedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'RepositoryAnchorId'
        */
-      memberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MemberName'
+       *   display name: 'RootCid'
        */
-      memberName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'SchemeEntryId'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface AssociationMember extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AssociationMember';
+    rid: 'ri.Assoc5510UsaAhlaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'memberId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AssociationMember = {
+export const Assoc5510UsaAhlaReceipt = {
   type: 'object',
-  apiName: 'AssociationMember',
+  apiName: 'Assoc5510UsaAhlaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'memberId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AssociationMember',
+    rid: 'ri.Assoc5510UsaAhlaReceipt',
   },
-} satisfies AssociationMember & { internalDoNotUseMetadata: { rid: string } } as AssociationMember;
+} satisfies Assoc5510UsaAhlaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc5510UsaAhlaReceipt;
